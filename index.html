@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkyCast - Weather App</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>SkyCast ☁️</h1>
+        <p>Your daily weather forecast</p>
+    </header>
+
+    <main>
+
+        <!-- Search Section -->
+        <section class="search-section">
+            <form>
+                <label for="city-search">Search for a city</label>
+
+                <input
+                    type="text"
+                    id="city-search"
+                    placeholder="Enter city name..."
+                >
+
+                <button type="submit">Search</button>
+            </form>
+        </section>
+
+        <!-- Current Weather -->
+        <section class="current-weather">
+
+            <h2>Kano, Nigeria</h2>
+
+            <div class="temperature">
+                <span class="weather-icon">☀️</span>
+                <p>32°C</p>
+            </div>
+
+            <h3>Sunny</h3>
+
+            <div class="weather-details">
+                <p>💨 Wind: 12 km/h</p>
+                <p>💧 Humidity: 45%</p>
+            </div>
+
+        </section>
+
+        <!-- Seven Day Forecast -->
+        <section class="forecast-section">
+
+            <h2>7-Day Forecast</h2>
+
+            <div class="forecast-container">
+
+                <div class="forecast-card">
+                    <h3>Monday</h3>
+                    <span>☀️</span>
+                    <p>33°C / 24°C</p>
+                </div>
+
+                <div class="forecast-card">
+                    <h3>Tuesday</h3>
+                    <span>🌤️</span>
+                    <p>31°C / 23°C</p>
+                </div>
+
+                <div class="forecast-card">
+                    <h3>Wednesday</h3>
+                    <span>🌧️</span>
+                    <p>28°C / 22°C</p>
+                </div>
+
+                <div class="forecast-card">
+                    <h3>Thursday</h3>
+                    <span>⛅</span>
+                    <p>30°C / 23°C</p>
+                </div>
+
+                <div class="forecast-card">
+                    <h3>Friday</h3>
+                    <span>☀️</span>
+                    <p>34°C / 25°C</p>
+                </div>
+
+                <div class="forecast-card">
+                    <h3>Saturday</h3>
+                    <span>🌦️</span>
+                    <p>29°C / 22°C</p>
+                </div>
+
+                <div class="forecast-card">
+                    <h3>Sunday</h3>
+                    <span>☀️</span>
+                    <p>32°C / 24°C</p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 SkyCast Weather App</p>
+    </footer>
+
+</body>
+</html>

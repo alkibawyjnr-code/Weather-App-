@@ -153,7 +153,25 @@ function setupTemperatureToggle() {
     });
 }
 
+// 7.5 CITY SEARCH
 
+const searchForm = document.getElementById("search-form");
+const cityInput = document.getElementById("city-search");
+const searchMessage = document.getElementById("search-message");
+
+searchForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const city = cityInput.value.trim();
+
+    if (city === "") {
+        searchMessage.textContent = "Please enter a city name.";
+        return;
+    }
+
+    searchMessage.textContent =
+        "Searching for " + city + "...";
+});
 // 8. START APP
 
 document.addEventListener("DOMContentLoaded", function() {

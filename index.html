@@ -1,11 +1,15 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>SkyCast - Weather App</title>
 
     <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 </head>
 
 <body>
@@ -19,7 +23,9 @@
 
         <!-- Search Section -->
         <section class="search-section">
-            <form>
+
+            <form id="search-form">
+
                 <label for="city-search">Search for a city</label>
 
                 <input
@@ -29,86 +35,57 @@
                 >
 
                 <button type="submit">Search</button>
+
             </form>
-        </section>
 
-        <!-- Current Weather -->
-        <section class="current-weather">
-
-            <h2>Kano, Nigeria</h2>
-
-            <div class="temperature">
-                <span class="weather-icon">☀️</span>
-                <p>32°C</p>
-            </div>
-
-            <h3>Sunny</h3>
-
-            <div class="weather-details">
-                <p>💨 Wind: 12 km/h</p>
-                <p>💧 Humidity: 45%</p>
-            </div>
+            <p id="search-message" aria-live="polite"></p>
 
         </section>
 
-        <!-- Seven Day Forecast -->
-        <section class="forecast-section">
+        
+<section class="current-weather">
 
-            <h2>7-Day Forecast</h2>
+    <h2 id="current-city">Kano, Nigeria</h2>
 
-            <div class="forecast-container">
+    <div class="temperature">
+        <span class="weather-icon" id="current-icon">☀️</span>
+        <p id="current-temperature">32°C</p>
+    </div>
 
-                <div class="forecast-card">
-                    <h3>Monday</h3>
-                    <span>☀️</span>
-                    <p>33°C / 24°C</p>
-                </div>
+    <h3 id="current-condition">Sunny</h3>
 
-                <div class="forecast-card">
-                    <h3>Tuesday</h3>
-                    <span>🌤️</span>
-                    <p>31°C / 23°C</p>
-                </div>
+    <div class="weather-details">
+        <p id="current-wind">💨 Wind: 12 km/h</p>
+        <p id="current-humidity">💧 Humidity: 45%</p>
+    </div>
 
-                <div class="forecast-card">
-                    <h3>Wednesday</h3>
-                    <span>🌧️</span>
-                    <p>28°C / 22°C</p>
-                </div>
 
-                <div class="forecast-card">
-                    <h3>Thursday</h3>
-                    <span>⛅</span>
-                    <p>30°C / 23°C</p>
-                </div>
 
-                <div class="forecast-card">
-                    <h3>Friday</h3>
-                    <span>☀️</span>
-                    <p>34°C / 25°C</p>
-                </div>
+<div class="temperature-toggle">
+    <button id="celsius-btn" class="active">°C</button>
+    <button id="fahrenheit-btn">°F</button>
+</div>
 
-                <div class="forecast-card">
-                    <h3>Saturday</h3>
-                    <span>🌦️</span>
-                    <p>29°C / 22°C</p>
-                </div>
+</section>
 
-                <div class="forecast-card">
-                    <h3>Sunday</h3>
-                    <span>☀️</span>
-                    <p>32°C / 24°C</p>
-                </div>
+        
+<!-- 7-Day Weather Forecast -->
 
-            </div>
+<section class="forecast-section">
+    <h2>7-Day Forecast</h2>
 
-        </section>
+    <div class="forecast-container" id="forecast-container">
+        <!-- JavaScript will generate forecast cards here -->
+    </div>
+</section>
+
 
     </main>
 
     <footer>
         <p>© 2026 SkyCast Weather App</p>
     </footer>
-
+<script src="script.js"></script>
 </body>
+
 </html>

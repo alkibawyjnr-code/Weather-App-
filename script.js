@@ -24,7 +24,8 @@ const sampleWeather = {
         { date: "2026-12-14", condition: "sunny", max: 32, min: 24 }
     ]
 };
-
+// Weather data currently displayed
+let activeWeather = sampleWeather;
 
 // 2. WEATHER EMOJI HELPER
 
@@ -61,28 +62,30 @@ function convertTemperature(celsius) {
 }
 
 
-// 4. DISPLAY CURRENT WEATHER
+ // 4. DISPLAY CURRENT WEATHER
 
 function displayCurrentWeather() {
     document.getElementById("current-city").textContent =
-        sampleWeather.current.city;
+        activeWeather.current.city;
 
     document.getElementById("current-temperature").textContent =
-        convertTemperature(sampleWeather.current.temperature) +
+        convertTemperature(activeWeather.current.temperature) +
         "°" + currentUnit;
 
     document.getElementById("current-icon").textContent =
-        getWeatherEmoji(sampleWeather.current.condition);
+        getWeatherEmoji(activeWeather.current.condition);
 
     document.getElementById("current-condition").textContent =
-        sampleWeather.current.condition;
+        activeWeather.current.condition;
 
     document.getElementById("current-wind").textContent =
-        "💨 Wind: " + sampleWeather.current.wind + " km/h";
+        "💨 Wind: " + activeWeather.current.wind + " km/h";
 
     document.getElementById("current-humidity").textContent =
-        "💧 Humidity: " + sampleWeather.current.humidity + "%";
+        "💧 Humidity: " + activeWeather.current.humidity + "%";
 }
+
+
 
 
 // 5. DISPLAY SEVEN-DAY FORECAST
@@ -98,7 +101,7 @@ function displayForecast() {
 
     forecastContainer.innerHTML = "";
 
-    sampleWeather.daily.forEach(function(day) {
+    activeWeather.daily.forEach(function(day) {
         const forecastCard = document.createElement("div");
 
         forecastCard.classList.add("forecast-card");
@@ -151,15 +154,37 @@ function setupTemperatureToggle() {
 
         updateWeather();
     });
-}
+}//closes setupTemperatureToggle()
+// 7.6 FIND CITY COORDINATES
 
+/**
+ * @param {string} city
+ */
+async function getCityCoordinates(city) {
+    const url = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=en&format=json`;
+
+    try {
+        const response = await fetch(url);
+        const data = await response.json();
+
+        if (!data.results || data.results.length === 0) {
+            throw new Error("City not found");
+        }
+
+        return data.results[0];
+
+    } catch (error) {
+        console.error("City search error:", error);
+        throw error;
+    }
+}
 // 7.5 CITY SEARCH
 
 const searchForm = document.getElementById("search-form");
 const cityInput = document.getElementById("city-search");
 const searchMessage = document.getElementById("search-message");
 
-searchForm.addEventListener("submit", function(event) {
+searchForm.addEventListener("submit", async function(event) {
     event.preventDefault();
 
     const city = cityInput.value.trim();
@@ -169,9 +194,122 @@ searchForm.addEventListener("submit", function(event) {
         return;
     }
 
-    searchMessage.textContent =
-        "Searching for " + city + "...";
+    searchMessage.textContent = "Searching for " + city + "...";
+
+    try {
+        const location = await getCityCoordinates(city);
+const weather = await getWeatherData(
+    location.latitude,
+    location.longitude
+);
+activeWeather = prepareWeatherData(location, weather);
+
+updateWeather();
+console.log("Real weather data:", weather);
+        searchMessage.textContent =
+    "Weather updated for " + location.name + ".";
+
+        console.log("City coordinates:", location);
+
+    } catch (error) {
+        searchMessage.textContent =
+            "City not found. Please check the spelling.";
+    }
 });
+// 7.7 GET REAL WEATHER DATA
+
+/**
+ * @param {number} latitude
+ * @param {number} longitude
+ */
+async function getWeatherData(latitude, longitude) {
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min&forecast_days=7&timezone=auto`;
+
+    try {
+        const response = await fetch(url);
+
+        if (!response.ok) {
+            throw new Error("Weather data could not be loaded");
+        }
+
+        const data = await response.json();
+
+        return data;
+
+    } catch (error) {
+        console.error("Weather API error:", error);
+        throw error;
+    }
+}
+// 7.8 CONVERT WEATHER CODES
+/**
+ * @param {number} code
+ * @returns {string}
+ */
+function getWeatherCondition(code) {
+    if (code === 0) {
+        return "sunny";
+    }
+
+    if (code === 1 || code === 2) {
+        return "partlyCloudy";
+    }
+
+    if (code === 3 || code === 45 || code === 48) {
+        return "cloudy";
+    }
+
+    if (code >= 51 && code <= 99) {
+        return "rain";
+    }
+
+    return "cloudy";
+}
+
+// 7.9 PREPARE WEATHER DATA
+
+/**
+ * @param {{name: string, country: string}} location
+ * @param {{
+ *   current: {
+ *     temperature_2m: number,
+ *     weather_code: number,
+ *     wind_speed_10m: number,
+ *     relative_humidity_2m: number
+ *   },
+ *   daily: {
+ *     time: string[],
+ *     weather_code: number[],
+ *     temperature_2m_max: number[],
+ *     temperature_2m_min: number[]
+ *   }
+ * }} weather
+ */
+function prepareWeatherData(location, weather) {
+    return {
+        current: {
+            city: location.name + ", " + location.country,
+            temperature: weather.current.temperature_2m,
+            condition: getWeatherCondition(
+                weather.current.weather_code
+            ),
+            wind: weather.current.wind_speed_10m,
+            humidity: weather.current.relative_humidity_2m
+        },
+
+        daily: weather.daily.time.map(function(date, index) {
+            return {
+                date: date,
+                condition: getWeatherCondition(
+                    weather.daily.weather_code[index]
+                ),
+                max: weather.daily.temperature_2m_max[index],
+                min: weather.daily.temperature_2m_min[index]
+            };
+        })
+    };
+}
+
 // 8. START APP
 
 document.addEventListener("DOMContentLoaded", function() {

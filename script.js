@@ -181,8 +181,10 @@ async function getCityCoordinates(city) {
 // 7.5 CITY SEARCH
 
 const searchForm = document.getElementById("search-form");
+const searchButton = document.getElementById("search-btn");
 const cityInput = document.getElementById("city-search");
 const searchMessage = document.getElementById("search-message");
+
 
 searchForm.addEventListener("submit", async function(event) {
     event.preventDefault();
@@ -194,28 +196,49 @@ searchForm.addEventListener("submit", async function(event) {
         return;
     }
 
+    // Disable button while loading
+    searchButton.disabled = true;
+    searchButton.textContent = "Loading...";
+
     searchMessage.textContent = "Searching for " + city + "...";
 
     try {
         const location = await getCityCoordinates(city);
-const weather = await getWeatherData(
-    location.latitude,
-    location.longitude
-);
-activeWeather = prepareWeatherData(location, weather);
 
-updateWeather();
-console.log("Real weather data:", weather);
+        const weather = await getWeatherData(
+            location.latitude,
+            location.longitude
+        );
+
+        activeWeather = prepareWeatherData(location, weather);
+
+        updateWeather();
+
+        console.log("Real weather data:", weather);
+
         searchMessage.textContent =
-    "Weather updated for " + location.name + ".";
+            "Weather updated for " + location.name + ".";
 
         console.log("City coordinates:", location);
 
     } catch (error) {
-        searchMessage.textContent =
-            "City not found. Please check the spelling.";
+        console.error("Weather search error:", error);
+
+        if (error.message === "City not found") {
+            searchMessage.textContent =
+                "City not found. Please check the spelling.";
+        } else {
+            searchMessage.textContent =
+                "Unable to load weather. Please check your internet connection.";
+        }
+
+    } finally {
+        // Re-enable button after request finishes
+        searchButton.disabled = false;
+        searchButton.textContent = "Search";
     }
 });
+
 // 7.7 GET REAL WEATHER DATA
 
 /**

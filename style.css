@@ -270,3 +270,65 @@ footer {
     margin: 8px 0;
     font-size: 16px;
 }
+
+/* City heading and Save City button */
+.city-heading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 15px;
+}
+
+#save-city-btn {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+#save-city-btn:hover {
+    background: #1d4ed8;
+}
+
+/* Favourite Cities */
+.favourites-section {
+    margin: 25px 0;
+    text-align: center;
+}
+
+.favourite-cities {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.favourite-city-chip {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.favourite-city-chip button {
+    padding: 9px 12px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    background: #1e293b;
+    color: white;
+}
+
+.favourite-city-chip button:last-child {
+    background: #dc2626;
+    font-size: 18px;
+}
+
+button:focus-visible {
+    outline: 3px solid #38bdf8;
+    outline-offset: 3px;
+}

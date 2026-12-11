@@ -26,7 +26,13 @@ const sampleWeather = {
 };
 // Weather data currently displayed
 let activeWeather = sampleWeather;
+// Favourite cities
+let favouriteCities = [];
 
+const saveCityButton = document.getElementById("save-city-btn");
+const favouriteCitiesContainer = document.getElementById("favourite-cities");
+// Store the currently displayed city
+let currentCityLocation = null;
 // 2. WEATHER EMOJI HELPER
 
 /**
@@ -212,6 +218,12 @@ searchForm.addEventListener("submit", async function(event) {
 
         activeWeather = prepareWeatherData(location, weather);
 
+    currentCityLocation = {
+    name: location.name,
+    country: location.country,
+    latitude: location.latitude,
+    longitude: location.longitude
+};
         updateWeather();
 
         console.log("Real weather data:", weather);
@@ -308,6 +320,7 @@ function getWeatherCondition(code) {
  *   }
  * }} weather
  */
+
 function prepareWeatherData(location, weather) {
     return {
         current: {
@@ -333,9 +346,98 @@ function prepareWeatherData(location, weather) {
     };
 }
 
+
+
+function saveFavouriteCity() {
+    if (!currentCityLocation) {
+        searchMessage.textContent = "Search for a city first.";
+        return;
+    }
+
+    const cityExists = favouriteCities.some(function(city) {
+        return (
+            city.name.toLowerCase() === currentCityLocation.name.toLowerCase() &&
+            city.country.toLowerCase() === currentCityLocation.country.toLowerCase()
+        );
+    });
+
+    if (cityExists) {
+        searchMessage.textContent = "This city is already saved.";
+        return;
+    }
+
+    favouriteCities.push({
+        name: currentCityLocation.name,
+        country: currentCityLocation.country,
+        latitude: currentCityLocation.latitude,
+        longitude: currentCityLocation.longitude
+    });
+localStorage.setItem(
+    "skycast-favourites",
+    JSON.stringify(favouriteCities)
+);
+    renderFavouriteCities();
+
+    searchMessage.textContent =
+        currentCityLocation.name + " added to favourites!";
+}
+
+
+
+function renderFavouriteCities() {
+    favouriteCitiesContainer.innerHTML = "";
+
+    favouriteCities.forEach(function(city, index) {
+        const cityContainer = document.createElement("div");
+        cityContainer.className = "favourite-city-chip";
+
+        const cityButton = document.createElement("button");
+        cityButton.textContent = city.name + ", " + city.country;
+
+        cityButton.addEventListener("click", function() {
+            loadFavouriteCity(city);
+        });
+
+        const removeButton = document.createElement("button");
+        removeButton.textContent = "×";
+        removeButton.setAttribute(
+            "aria-label",
+            "Remove " + city.name
+        );
+
+        removeButton.addEventListener("click", function() {
+            removeFavouriteCity(index);
+        });
+
+        cityContainer.appendChild(cityButton);
+        cityContainer.appendChild(removeButton);
+
+        favouriteCitiesContainer.appendChild(cityContainer);
+    });
+}
+function removeFavouriteCity(index) {
+    favouriteCities.splice(index, 1);
+
+    localStorage.setItem(
+        "skycast-favourites",
+        JSON.stringify(favouriteCities)
+    );
+
+    renderFavouriteCities();
+}
+saveCityButton.addEventListener("click", saveFavouriteCity);
 // 8. START APP
 
 document.addEventListener("DOMContentLoaded", function() {
+
+    const savedCities = localStorage.getItem("skycast-favourites");
+
+    if (savedCities) {
+        favouriteCities = JSON.parse(savedCities);
+    }
+
+    renderFavouriteCities();
+
     updateWeather();
     setupTemperatureToggle();
 

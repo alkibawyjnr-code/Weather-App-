@@ -145,7 +145,7 @@ function setupTemperatureToggle() {
 
     celsiusBtn.addEventListener("click", function() {
         currentUnit = "C";
-
+localStorage.setItem("skycast-unit", currentUnit);
         celsiusBtn.classList.add("active");
         fahrenheitBtn.classList.remove("active");
 
@@ -154,7 +154,7 @@ function setupTemperatureToggle() {
 
     fahrenheitBtn.addEventListener("click", function() {
         currentUnit = "F";
-
+localStorage.setItem("skycast-unit", currentUnit);
         fahrenheitBtn.classList.add("active");
         celsiusBtn.classList.remove("active");
 
@@ -480,6 +480,10 @@ document.addEventListener("DOMContentLoaded", function() {
     }
 
     setupTemperatureToggle();
+const savedUnit = localStorage.getItem("skycast-unit");
 
+if (savedUnit === "C" || savedUnit === "F") {
+    currentUnit = savedUnit;
+}
     console.log("SkyCast loaded successfully!");
 });

@@ -419,6 +419,34 @@ function renderFavouriteCities() {
         favouriteCitiesContainer.appendChild(cityContainer);
     });
 }
+/**
+ * @param {{name: string, country: string, latitude: number, longitude: number}} city
+ */
+async function loadFavouriteCity(city) {
+    try {
+        searchMessage.textContent = "Loading " + city.name + "...";
+
+        const weather = await getWeatherData(
+            city.latitude,
+            city.longitude
+        );
+
+        activeWeather = prepareWeatherData(city, weather);
+        currentCityLocation = city;
+
+        updateWeather();
+
+        searchMessage.textContent =
+            "Weather updated for " + city.name + "!";
+
+    } catch (error) {
+        searchMessage.textContent =
+            "Unable to load saved city. Please try again.";
+    }
+}
+/**
+ * @param {number} index
+ */
 function removeFavouriteCity(index) {
     favouriteCities.splice(index, 1);
 

@@ -224,6 +224,10 @@ searchForm.addEventListener("submit", async function(event) {
     latitude: location.latitude,
     longitude: location.longitude
 };
+      localStorage.setItem(
+    "skycast-last-city",
+    JSON.stringify(currentCityLocation)
+);
         updateWeather();
 
         console.log("Real weather data:", weather);
@@ -438,7 +442,15 @@ document.addEventListener("DOMContentLoaded", function() {
 
     renderFavouriteCities();
 
-    updateWeather();
+    const lastCity = localStorage.getItem("skycast-last-city");
+
+    if (lastCity) {
+        const city = JSON.parse(lastCity);
+        loadFavouriteCity(city);
+    } else {
+        updateWeather();
+    }
+
     setupTemperatureToggle();
 
     console.log("SkyCast loaded successfully!");
